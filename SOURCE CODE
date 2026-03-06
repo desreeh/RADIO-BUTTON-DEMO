@@ -1,0 +1,77 @@
+import javax.swing.*;
+import java.awt.*;
+
+public class RadioButtonDemo extends JFrame {
+
+    JLabel imageLabel; // Label to display the image
+
+    public RadioButtonDemo() {
+        setTitle("Pet Selector");
+        setSize(600, 400);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
+
+        // Panel for radio buttons
+        JPanel panel = new JPanel();
+        panel.setLayout(new GridLayout(5,1));
+
+        // Create radio buttons
+        JRadioButton bird = new JRadioButton("Bird");
+        JRadioButton cat = new JRadioButton("Cat");
+        JRadioButton dog = new JRadioButton("Dog");
+        JRadioButton rabbit = new JRadioButton("Rabbit");
+        JRadioButton pig = new JRadioButton("Pig");
+
+        // Group buttons so only one can be selected
+        ButtonGroup group = new ButtonGroup();
+        group.add(bird);
+        group.add(cat);
+        group.add(dog);
+        group.add(rabbit);
+        group.add(pig);
+
+        // Add buttons to panel
+        panel.add(bird);
+        panel.add(cat);
+        panel.add(dog);
+        panel.add(rabbit);
+        panel.add(pig);
+
+        add(panel, BorderLayout.WEST);
+
+        // Label for displaying images
+        imageLabel = new JLabel("Select a pet to view", JLabel.CENTER);
+        add(imageLabel, BorderLayout.CENTER);
+
+        // Add listeners for radio buttons
+        bird.addActionListener(e -> showImage("bird.png"));
+        cat.addActionListener(e -> showImage("cat.png"));
+        dog.addActionListener(e -> showImage("dog.png"));
+        rabbit.addActionListener(e -> showImage("rabbit.png"));
+        pig.addActionListener(e -> showImage("pig.png"));
+
+        setVisible(true);
+    }
+
+    // Method to display only the selected image
+    void showImage(String name) {
+        // Look for the image in the same folder as the program
+        ImageIcon icon = new ImageIcon(name);
+
+        if (icon.getIconWidth() == -1) {
+            imageLabel.setText("Image not found: " + name);
+            imageLabel.setIcon(null);
+            return;
+        }
+
+        // Scale the image
+        Image img = icon.getImage();
+        Image scaledImg = img.getScaledInstance(300, 300, Image.SCALE_SMOOTH);
+        imageLabel.setIcon(new ImageIcon(scaledImg));
+        imageLabel.setText("You selected " + name.replace(".png", ""));
+    }
+
+    public static void main(String[] args) {
+        new RadioButtonDemo();
+    }
+}
